@@ -1,0 +1,16 @@
+name: "Semantic Release Preview"
+description: "Preview the next version and release notes that would result from merging the PR"
+inputs:
+  github-token:
+    description: "GitHub token for authentication"
+    required: true
+    default: ${{ github.token }}
+  branches:
+    description: "Branches to run on"
+    required: false
+  plugins:
+    description: "Comma-separated list of semantic-release plugins"
+    required: false
+runs:
+  using: "node20"
+  main: "dist/index.js"
